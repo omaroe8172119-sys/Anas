@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سنتر ام انس | ملابس رجالي ونسائي وأطفال</title>
+<meta name="description" content="سنتر ام انس: تسوق ملابس رجالي ونسائي وأطفال واطلب مباشرة عبر واتساب.">
+<meta property="og:title" content="سنتر ام انس">
+<meta property="og:description" content="تسوق ملابس رجالي ونسائي وأطفال واطلب عبر واتساب">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1f2a44;--gold:#c9a961;--bg:#f7f7f5;--card:#fff;--text:#1d1d1d;--muted:#6b7280;--border:#e5e7eb;--wa:#25d366}
+body.dark{--bg:#121826;--card:#1c2437;--text:#f1f1f1;--muted:#9ca3af;--border:#2d3850}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none;cursor:pointer}
+button,input,select{font-family:inherit}
+header{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.bar{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;gap:8px;flex-wrap:wrap}
+.logo{font-size:1.4rem;font-weight:800;color:var(--gold)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a,.icon-btn{padding:6px 12px;border-radius:20px;font-size:.95rem;color:#fff;border:1px solid transparent;background:transparent;cursor:pointer}
+nav a:hover,.icon-btn:hover{border-color:var(--gold);color:var(--gold)}
+nav a.active{background:var(--gold);color:var(--navy);font-weight:700}
+.tools{display:flex;gap:6px}
+.count{background:var(--gold);color:var(--navy);border-radius:10px;padding:0 6px;font-size:.8rem;font-weight:700;margin-inline-start:4px}
+main{max-width:1200px;margin:auto;padding:16px 14px 60px;min-height:70vh}
+.hero{background:linear-gradient(120deg,var(--navy),#33466e);color:#fff;border-radius:16px;padding:40px 24px;text-align:center;margin-bottom:24px}
+.hero h1{margin:0 0 8px;font-size:clamp(1.6rem,4vw,2.6rem);color:var(--gold)}
+.hero p{margin:0 0 16px;opacity:.9}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--gold);color:var(--navy);border:0;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer;font-size:.95rem}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.outline{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.cat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:26px 16px;text-align:center;cursor:pointer;transition:.2s}
+.cat:hover{border-color:var(--gold);transform:translateY(-3px)}
+.cat .emoji{font-size:2.2rem}
+.cat h3{margin:8px 0 4px;color:var(--navy)}
+body.dark .cat h3,body.dark .subtitle,body.dark .panel h3,body.dark .price{color:var(--gold)}
+.subtitle{margin:0 0 12px;color:var(--navy);font-weight:800;font-size:1.3rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.toolbar input,.toolbar select{padding:9px 12px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font-size:.95rem}
+.toolbar input{flex:1;min-width:180px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{padding:5px 12px;border:1px solid var(--border);border-radius:16px;background:var(--card);color:var(--text);cursor:pointer;font-size:.88rem}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+body.dark .chip.on{background:var(--gold);color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr);gap:16px}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.thumb{aspect-ratio:3/4;background:#e9e7e1;position:relative;cursor:pointer;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.badges{position:absolute;top:8px;inset-inline-start:8px;display:flex;flex-direction:column;gap:4px}
+.bdg{padding:2px 8px;border-radius:8px;font-size:.75rem;font-weight:700;color:#fff}
+.bdg.new{background:#2563eb}.bdg.disc{background:#dc2626}.bdg.out{background:#6b7280}
+.fav{position:absolute;top:8px;inset-inline-end:8px;background:rgba(255,255,255,.9);border:0;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:1rem}
+.info{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.info h4{margin:0;font-size:.98rem;cursor:pointer}
+.info .btn{margin-top:auto}
+.price{font-weight:800;color:var(--navy)}
+.price s{color:var(--muted);font-weight:400;font-size:.85rem}
+.meta{font-size:.82rem;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+.crumb{font-size:.9rem;margin-bottom:12px;color:var(--muted)}
+.crumb a{color:var(--navy);cursor:pointer}
+body.dark .crumb a{color:var(--gold)}
+.detail{display:grid;gap:20px}
+@media(min-width:800px){.detail{grid-template-columns:1fr 1fr}}
+.gallery img{width:100%;border-radius:12px;aspect-ratio:3/4;object-fit:cover;background:#e9e7e1}
+.thumbs{display:flex;gap:6px;margin-top:8px;overflow-x:auto}
+.thumbs img{width:64px;height:80px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent}
+.thumbs img.on{border-color:var(--gold)}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px}
+.panel h3{margin:0 0 8px;color:var(--navy)}
+.opts{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.opt{padding:6px 12px;border:1px solid var(--border);border-radius:8px;cursor:pointer}
+.opt.on{border-color:var(--gold);background:var(--gold);color:var(--navy);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{border:1px solid var(--border);padding:6px;text-align:center}
+th{background:var(--navy);color:#fff}
+.qty{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.qty button{width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:1.1rem}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cart-row{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:10px}
+.cart-row img{width:64px;height:80px;object-fit:cover;border-radius:8px;background:#e9e7e1}
+.cart-row .grow{flex:1}
+.summary{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-top:14px}
+.total{display:flex;justify-content:space-between;font-size:1.15rem;font-weight:800;margin-bottom:12px}
+.fab{position:fixed;bottom:18px;inset-inline-end:18px;width:44px;height:44px;border-radius:50%;border:0;background:var(--gold);color:var(--navy);font-size:1.2rem;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);display:none;z-index:60}
+.fab.show{display:block}
+footer{background:var(--navy);color:#fff;text-align:center;padding:20px;font-size:.9rem}
+footer a{color:var(--gold)}
+.toast{position:fixed;bottom:74px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:.3s;pointer-events:none;z-index:70;font-size:.9rem}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="#home">سنتر ام انس</a>
+    <nav>
+      <a href="#men" data-nav="men">الرجالي</a>
+      <a href="#women" data-nav="women">النسائي</a>
+      <a href="#kids" data-nav="kids">الأطفال</a>
+    </nav>
+    <div class="tools">
+      <a class="icon-btn" href="#fav">♡<span class="count" id="favCount">0</span></a>
+      <a class="icon-btn" href="#cart">🛒<span class="count" id="cartCount">0</span></a>
+      <button class="icon-btn" onclick="toggleDark()" aria-label="الوضع الليلي">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<button class="fab" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="للأعلى">↑</button>
+<div class="toast" id="toast"></div>
+
+<footer>سنتر ام انس © 2026 — للطلب والاستفسار: <a id="waFoot" href="#" target="_blank" rel="noopener">واتساب</a></footer>
+
+<script>
+/* ===== إعدادات: غيّر الرقم والعملة ===== */
+const WA_NUMBER = '201000000000';
+const CUR = 'ج.م';
+const PH = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400"><rect width="100%" height="100%" fill="#e9e7e1"/><text x="50%" y="50%" text-anchor="middle" font-size="20" fill="#6b7280" font-family="sans-serif">صورة قريبًا</text></svg>');
+
+const SEC_NAME = {men:'الرجالي', women:'النسائي', kids:'الأطفال'};
+const SEC_DESC = {men:'تيشيرتات وقمصان وبناطيل وجاكيتات وملابس رياضية', women:'فساتين وبلوزات وبناطيل وعبايات وملابس منزلية', kids:'مقسمة حسب الجنس والعمر: 0-2 و3-6 و7-12 سنة'};
+const EMO = {men:'👔', women:'👗', kids:'🧸'};
+const TYPES = {
+  men:[{k:'tshirt',n:'تيشيرت'},{k:'shirt',n:'قميص'},{k:'pants',n:'بنطلون'},{k:'jacket',n:'جاكيت'},{k:'sport',n:'ملابس رياضية'}],
+  women:[{k:'dress',n:'فستان'},{k:'blouse',n:'بلوزة'},{k:'pants',n:'بنطلون'},{k:'abaya',n:'عباية'},{k:'home',n:'ملابس منزلية'}],
+  kids:[{k:'tshirt',n:'تيشيرت'},{k:'pants',n:'بنطلون'},{k:'set',n:'طقم'},{k:'jacket',n:'جاكيت'}]
+};
+const AGES = {'0-2':{s:['0-3 شهور','3-6 شهور','6-12 شهر','12-24 شهر']}, '3-6':{s:['3','4','5','6']}, '7-12':{s:['8','10','12']}};
+const SIZES = {men:['S','M','L','XL','XXL'], women:['S','M','L','XL']};
+const MAT = {men:'قطن 100%', women:'قماش مخلوط (قطن وبوليستر)', kids:'قطن 100% ناعم وآمن للبشرة'};
+const WASH = 'غسيل بالماء البارد بمفردها، لا تُبيّض، تجفيف في الظل';
+const COLORS = [{ar:'أسود',en:'black'},{ar:'أبيض',en:'white'},{ar:'كحلي',en:'navy'},{ar:'بيج',en:'beige'},{ar:'رمادي',en:'grey'},{ar:'أخضر زيتي',en:'olive'},{ar:'بني',en:'brown'}];
+const MODELS = [{ar:'كلاسيك',en:'classic'},{ar:'سبورت',en:'sport'},{ar:'سليم',en:'slim'},{ar:'كاجوال',en:'casual'},{ar:'فاخر',en:'premium'},{ar:'عملي',en:'practical'}];
+const CHARTS = {
+  men:{h:['المقاس','الصدر','الطول'], r:[['S',96,68],['M',100,70],['L',104,72],['XL',108,74],['XXL',112,76]]},
+  women:{h:['المقاس','الصدر','الطول'], r:[['S',88,100],['M',92,102],['L',96,104],['XL',100,106]]},
+  kids:{h:['العمر','الطول (سم)','الوزن (كجم)'], r:[['0-2 سنة','56-92','3-14'],['3-6 سنوات','92-116','14-22'],['7-12 سنة','122-152','24-40']]}
+};
+
+/* ===== توليد المنتجات (استبدلها ببيانات Google Sheet لاحقاً) ===== */
+const PRODUCTS = [];
+const SRC = [];
+TYPES.men.forEach((t,i)=>SRC.push({sec:'men',cat:'men',type:t.k,tn:t.n,base:[150,250,300,450,200][i],sizes:SIZES.men,models:MODELS}));
+TYPES.women.forEach((t,i)=>SRC.push({sec:'women',cat:'women',type:t.k,tn:t.n,base:[350,200,280,400,180][i],sizes:SIZES.women,models:MODELS}));
+[['boys','أولاد'],['girls','بنات']].forEach(([g,gl])=>{
+  Object.keys(AGES).forEach(a=>{
+    TYPES.kids.forEach((t,i)=>SRC.push({sec:'kids',cat:`kids-${g}-${a}`,type:t.k,tn:t.n,base:[90,120,180,220][i],sizes:AGES[a].s,models:MODELS.slice(0,2),gender:g,gl:gl,age:a}));
+  });
+});
+SRC.forEach(c=>c.models.forEach((m,i)=>{
+  const id = PRODUCTS.length + 1;
+  const price = c.base + i*20;
+  PRODUCTS.push({
+    id, sec:c.sec, type:c.type,
+    name:[c.tn, c.gl, m.ar].filter(Boolean).join(' '),
+    gender:c.gender||null, age:c.age||null,
+    price, old: i%3===0 ? price+50 : null,
+    isNew: i%4===0, out: id%17===0,
+    sizes:c.sizes,
+    colors:[0,2,4].map(j=>COLORS[(id+j)%COLORS.length]),
+    base:`${c.cat}-${c.type}-${m.en}`,
+    mat:MAT[c.sec], wash:WASH
+  });
+}));
+
+/* ===== الحالة ===== */
+let F, D = null;
+let cart = JSON.parse(localStorage.getItem('anas_cart') || '[]');
+let favs = JSON.parse(localStorage.getItem('anas_fav') || '[]');
+
+function resetF(s){ F = {sec:s, type:TYPES[s][0].k, g:'boys', age:'0-2', size:'', q:'', sort:'def'}; }
+resetF('men');
+
+const byId = id => PRODUCTS.find(p => p.id === +id);
+const colorEn = (p, ar) => (p.colors.find(c => c.ar === ar) || p.colors[0]).en;
+const imgs = (p, en) => [1,2,3].map(n => `images/${p.base}-${en}-0${n}.jpg`);
+const waLink = text => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+const go = r => { location.hash = '#' + r; };
+
+function save(){
+  localStorage.setItem('anas_cart', JSON.stringify(cart));
+  localStorage.setItem('anas_fav', JSON.stringify(favs));
+  updateCounts();
+}
+function updateCounts(){
+  document.getElementById('cartCount').textContent = cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('favCount').textContent = favs.length;
+}
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1800);
+}
+function toggleDark(){
+  document.body.classList.toggle('dark');
+  localStorage.setItem('anas_dark', document.body.classList.contains('dark') ? '1' : '0');
+}
+
+/* ===== الفلاتر ===== */
+function setF(k, v){
+  if (k === 'size') F.size = F.size === v ? '' : v;
+  else { F[k] = v; if (['type','g','age'].includes(k)) F.size = ''; }
+  render();
+}
+function list(){
+  let l = PRODUCTS.filter(p => p.sec === F.sec && p.type === F.type);
+  if (F.sec === 'kids') l = l.filter(p => p.gender === F.g && p.age === F.age);
+  if (F.size) l = l.filter(p => p.sizes.includes(F.size));
+  if (F.q) l = l.filter(p => p.name.includes(F.q) || p.colors.some(c => c.ar.includes(F.q)));
+  if (F.sort === 'asc') l = [...l].sort((a,b)=>a.price-b.price);
+  if (F.sort === 'desc') l = [...l].sort((a,b)=>b.price-a.price);
+  return l;
+}
+
+/* ===== العرض ===== */
+function card(p){
+  const b = [
+    p.isNew && '<span class="bdg new">جديد</span>',
+    p.old && '<span class="bdg disc">خصم</span>',
+    p.out && '<span class="bdg out">نفد المخزون</span>'
+  ].filter(Boolean).join('');
+  return `<article class="card">
+    <div class="thumb" onclick="go('p/${p.id}')">
+      <img loading="lazy" src="${imgs(p, p.colors[0].en)[0]}" alt="${p.name}" onerror="this.onerror=null;this.src=PH">
+      <div class="badges">${b}</div>
+    </div>
+    <button class="fav" onclick="toggleFav(${p.id})" aria-label="المفضلة">${favs.includes(p.id) ? '❤️' : '🤍'}</button>
+    <div class="info">
+      <h4 onclick="go('p/${p.id}')">${p.name}</h4>
+      <div class="meta">${p.colors.map(c=>c.ar).join(' · ')}</div>
+      <div class="price">${p.price} ${CUR}${p.old ? ` <s>${p.old} ${CUR}</s>` : ''}</div>
+      <button class="btn" onclick="go('p/${p.id}')">عرض وطلب</button>
+    </div>
+  </article>`;
+}
+function paintGrid(){
+  const g = document.getElementById('grid');
+  if (!g) return;
+  const l = list();
+  g.innerHTML = l.length ? l.map(card).join('') : '<div class="empty" style="grid-column:1/-1">لا توجد منتجات مطابقة</div>';
+}
+function toggleFav(id){
+  favs = favs.includes(id) ? favs.filter(x=>x!==id) : [...favs, id];
+  save(); render();
+}
+
+function home(){
+  return `<section class="hero">
+      <h1>سنتر ام انس</h1>
+      <p>أناقة يومية للرجال والنساء والأطفال، واطلب بسهولة عبر واتساب</p>
+      <button class="btn" onclick="go('men')">تسوق الآن</button>
+    </section>
+    <h2 class="subtitle">تسوق حسب القسم</h2>
+    <div class="cats">${['men','women','kids'].map(s=>`
+      <div class="cat" onclick="go('${s}')">
+        <div class="emoji">${EMO[s]}</div>
+        <h3>${SEC_NAME[s]}</h3>
+        <p class="meta">${SEC_DESC[s]}</p>
+      </div>`).join('')}
+    </div>`;
+}
+
+function catalog(){
+  const T = TYPES[F.sec];
+  const sizes = F.sec === 'kids' ? AGES[F.age].s : SIZES[F.sec];
+  const chip = (on, fn, label) => `<span class="chip ${on?'on':''}" onclick="${fn}">${label}</span>`;
+  let h = `<h2 class="subtitle">${SEC_NAME[F.sec]}</h2>`;
+  h += `<div class="toolbar">
+    <input type="search" placeholder="ابحث عن منتج أو لون" value="${F.q}" oninput="F.q=this.value;paintGrid()">
+    <select onchange="F.sort=this.value;render()">
+      <option value="def" ${F.sort==='def'?'selected':''}>الأحدث</option>
+      <option value="asc" ${F.sort==='asc'?'selected':''}>السعر: من الأقل</option>
+      <option value="desc" ${F.sort==='desc'?'selected':''}>السعر: من الأعلى</option>
+    </select></div>`;
+  h += `<div class="chips">${T.map(t=>chip(F.type===t.k, `setF('type','${t.k}')`, t.n)).join('')}</div>`;
+  if (F.sec === 'kids'){
+    h += `<div class="chips">${[['boys','أولاد'],['girls','بنات']].map(([k,l])=>chip(F.g===k, `setF('g','${k}')`, l)).join('')}</div>`;
+    h += `<div class="chips">${Object.keys(AGES).map(a=>chip(F.age===a, `setF('age','${a}')`, a+' سنة')).join('')}</div>`;
+  }
+  h += `<div class="chips">${sizes.map(s=>chip(F.size===s, `setF('size','${s}')`, s)).join('')}</div>`;
+  h += `<div id="grid" class="grid"></div>`;
+  return h;
+}
+
+function product(id){
+  const p = byId(id);
+  if (!p) return '<div class="empty">المنتج غير موجود</div>';
+  if (!D || D.id !== p.id) D = {id:p.id, size:p.sizes[0], color:p.colors[0].ar, qty:1, img:0};
+  const g = imgs(p, colorEn(p, D.color));
+  const url = `${location.href.split('#')[0]}#p/${p.id}`;
+  const msg = `مرحبًا، أود طلب المنتج التالي من سنتر ام انس:\nالمنتج: ${p.name}\nالمقاس: ${D.size}\nاللون: ${D.color}\nالكمية: ${D.qty}\nالسعر: ${p.price} ${CUR}`;
+  const c = CHARTS[p.sec];
+  const chart = `<div style="overflow-x:auto"><table><tr>${c.h.map(x=>`<th>${x}</th>`).join('')}</tr>${c.r.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+  return `<div class="crumb"><a onclick="history.back()">رجوع</a> / <a onclick="go('${p.sec}')">${SEC_NAME[p.sec]}</a></div>
+  <div class="detail">
+    <div>
+      <div class="gallery">
+        <img src="${g[D.img]}" alt="${p.name}" onerror="this.onerror=null;this.src=PH">
+        <div class="thumbs">${g.map((s,i)=>`<img src="${s}" class="${i===D.img?'on':''}" onclick="setD('img',${i})" onerror="this.onerror=null;this.src=PH" alt="">`).join('')}</div>
+      </div>
+    </div>
+    <div>
+      <h2 style="margin:0 0 6px">${p.name}</h2>
+      <div class="price" style="font-size:1.4rem">${p.price} ${CUR}${p.old ? ` <s>${p.old} ${CUR}</s>` : ''}</div>
+      <div class="panel">
+        <h3>اللون: ${D.color}</h3>
+        <div class="opts">${p.colors.map(c=>`<span class="opt ${c.ar===D.color?'on':''}" onclick="setD('color','${c.ar}')">${c.ar}</span>`).join('')}</div>
+        <h3>المقاس</h3>
+        <div class="opts">${p.sizes.map(s=>`<span class="opt ${s===D.size?'on':''}" onclick="setD('size','${s}')">${s}</span>`).join('')}</div>
+        <div class="qty">
+          <button onclick="setD('qty',Math.max(1,D.qty-1))">−</button><span>${D.qty}</span><button onclick="setD('qty',D.qty+1)">+</button>
+        </div>
+        ${p.out ? `<button class="btn" style="width:100%" disabled>نفد المخزون</button>` : `
+        <button class="btn" style="width:100%" onclick="addCart(${p.id})">أضف للسلة</button>
+        <a class="btn wa" style="width:100%;margin-top:8px" href="${waLink(msg)}" target="_blank" rel="noopener">اطلب هذا المنتج عبر واتساب</a>`}
+        <div class="share">
+          <button class="btn outline" onclick="shareP('${url}','${p.name}')">مشاركة</button>
+          <button class="btn outline" onclick="copyUrl('${url}')">نسخ الرابط</button>
+        </div>
+      </div>
+      <div class="panel"><h3>الخامة والعناية</h3><p>الخامة: ${p.mat}</p><p>العناية: ${p.wash}</p></div>
+      <div class="panel"><h3>جدول المقاسات (سم)</h3>${chart}</div>
+    </div>
+  </div>`;
+}
+function setD(k, v){
+  D[k] = v;
+  if (k === 'color') D.img = 0;
+  render();
+}
+function addCart(id){
+  const it = cart.find(i => i.id===id && i.size===D.size && i.color===D.color);
+  if (it) it.qty += D.qty;
+  else cart.push({id, size:D.size, color:D.color, qty:D.qty});
+  save();
+  toast('تمت الإضافة إلى السلة');
+}
+function shareP(url, name){
+  if (navigator.share) navigator.share({title:name, url}).catch(()=>{});
+  else window.open('https://wa.me/?text=' + encodeURIComponent(name + ' ' + url), '_blank');
+}
+function copyUrl(url){
+  if (navigator.clipboard) navigator.clipboard.writeText(url);
+  toast('تم نسخ الرابط');
+}
+
+function cartMsg(){
+  const lines = cart.map((it,i) => {
+    const p = byId(it.id);
+    return `${i+1}) ${p.name} | المقاس: ${it.size} | اللون: ${it.color} | الكمية: ${it.qty} | ${p.price*it.qty} ${CUR}`;
+  });
+  const total = cart.reduce((s,it)=>s + byId(it.id).price*it.qty, 0);
+  return `مرحبًا، أود تأكيد الطلب التالي من سنتر ام انس:\n\n${lines.join('\n')}\n\nالإجمالي: ${total} ${CUR}\n\nالاسم:\nالعنوان:\nرقم الهاتف:`;
+}
+function cartView(){
+  if (!cart.length) return `<h2 class="subtitle">سلة التسوق</h2>
+    <div class="empty">السلة فارغة<br><br><button class="btn" onclick="go('men')">تصفح المنتجات</button></div>`;
+  const rows = cart.map((it,i) => {
+    const p = byId(it.id);
+    return `<div class="cart-row">
+      <img src="${imgs(p, colorEn(p, it.color))[0]}" onerror="this.onerror=null;this.src=PH" alt="">
+      <div class="grow">
+        <b>${p.name}</b>
+        <div class="meta">المقاس: ${it.size} · اللون: ${it.color}</div>
+        <div class="price">${p.price*it.qty} ${CUR}</div>
+        <div class="qty" style="margin:6px 0 0">
+          <button onclick="cartQty(${i},-1)">−</button><span>${it.qty}</span><button onclick="cartQty(${i},1)">+</button>
+        </div>
+      </div>
+      <button class="btn outline" onclick="cartRm(${i})">حذف</button>
+    </div>`;
+  }).join('');
+  const total = cart.reduce((s,it)=>s + byId(it.id).price*it.qty, 0);
+  return `<h2 class="subtitle">سلة التسوق</h2>${rows}
+    <div class="summary">
+      <div class="total"><span>الإجمالي</span><span>${total} ${CUR}</span></div>
+      <a class="btn wa" style="width:100%" href="${waLink(cartMsg())}" target="_blank" rel="noopener">إرسال الطلب كاملًا عبر واتساب</a>
+      <button class="btn outline" style="width:100%;margin-top:8px" onclick="clearCart()">إفراغ السلة</button>
+    </div>`;
+}
+function cartQty(i, d){ cart[i].qty = Math.max(1, cart[i].qty + d); save(); render(); }
+function cartRm(i){ cart.splice(i,1); save(); render(); }
+function clearCart(){ if (confirm('هل تريد إفراغ السلة؟')){ cart = []; save(); render(); } }
+
+function favView(){
+  const l = favs.map(byId).filter(Boolean);
+  return `<h2 class="subtitle">المفضلة</h2>` + (l.length
+    ? `<div class="grid">${l.map(card).join('')}</div>`
+    : `<div class="empty">لم تضف أي منتج إلى المفضلة بعد</div>`);
+}
+
+/* ===== التوجيه ===== */
+function render(){
+  const r = (location.hash.slice(1) || 'home').split('/');
+  const name = r[0];
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', a.dataset.nav === name));
+  let html, title = 'سنتر ام انس';
+  if (['men','women','kids'].includes(name)){
+    if (F.sec !== name) resetF(name);
+    html = catalog();
+    title = SEC_NAME[name] + ' | سنتر ام انس';
+  } else if (name === 'p'){
+    html = product(r[1]);
+    const p = byId(r[1]);
+    if (p) title = p.name + ' | سنتر ام انس';
+  } else if (name === 'cart'){
+    html = cartView(); title = 'سلة التسوق | سنتر ام انس';
+  } else if (name === 'fav'){
+    html = favView(); title = 'المفضلة | سنتر ام انس';
+  } else {
+    html = home();
+  }
+  document.getElementById('app').innerHTML = html;
+  document.title = title;
+  paintGrid();
+  updateCounts();
+}
+
+window.addEventListener('hashchange', () => { window.scrollTo(0,0); render(); });
+window.addEventListener('scroll', () => {
+  document.getElementById('topBtn').classList.toggle('show', window.scrollY > 400);
+});
+document.getElementById('waFoot').href = waLink('مرحبًا، أريد الاستفسار عن منتجات سنتر ام انس');
+if (localStorage.getItem('anas_dark') === '1') document.body.classList.add('dark');
+render();
+</script>
+</body>
+</html>
